@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Historical Atlas of Myanmar (c. 800 BCE – Present)</title>
+
+  <!-- Leaflet CSS -->
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+    crossorigin=""
+  />
+
+  <!-- Google Fonts for a clean editorial/historical feel -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Top Header -->
+  <header class="app-header">
+    <div class="brand">
+      <h1>Historical Atlas of Myanmar</h1>
+      <span class="subtitle">Interactive Chronology &amp; Territorial Evolution</span>
+    </div>
+    <div class="era-badge" id="header-era-badge">Loading...</div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="workspace">
+    <!-- Interactive Map -->
+    <div id="map"></div>
+
+    <!-- Collapsible / Responsive Side Info Panel -->
+    <aside class="info-panel" id="info-panel">
+      <div class="panel-header">
+        <span class="panel-tag" id="panel-tag">ERA OVERVIEW</span>
+        <h2 id="panel-title">Title</h2>
+        <p class="panel-dates" id="panel-dates">Dates</p>
+      </div>
+
+      <div class="panel-body">
+        <!-- Image Placeholder -->
+        <div class="image-placeholder" id="panel-image">
+          <span id="panel-image-caption">Historical Archival / Site View</span>
+        </div>
+
+        <p class="panel-summary" id="panel-summary"></p>
+
+        <div class="detail-section">
+          <h3>Key Events</h3>
+          <ul id="panel-events"></ul>
+        </div>
+
+        <div class="detail-section">
+          <h3>Notable Figures &amp; Rulers</h3>
+          <ul id="panel-figures"></ul>
+        </div>
+
+        <div class="detail-section">
+          <h3>Cultural &amp; Structural Notes</h3>
+          <p id="panel-culture"></p>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Bottom Timeline Scrubber -->
+  <footer class="timeline-bar">
+    <div class="timeline-controls">
+      <button id="prev-era-btn" title="Previous Era">&larr; Prev</button>
+      <div class="year-readout">
+        <span id="display-year">1057 CE</span>
+      </div>
+      <button id="next-era-btn" title="Next Era">Next &rarr;</button>
+    </div>
+
+    <div class="slider-wrapper">
+      <input
+        type="range"
+        id="year-slider"
+        min="-800"
+        max="2026"
+        value="1057"
+        step="1"
+      />
+      <div class="era-ticks" id="era-ticks"></div>
+    </div>
+  </footer>
+
+  <!-- Leaflet JS -->
+  <script
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+    crossorigin=""
+  ></script>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
